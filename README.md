@@ -16,11 +16,12 @@ Application web de planification des dîners et de budget courses : 7 dîners, u
 npm install
 npm run build
 npm test
+python3 releves.py DOSSIER_CACHE   # actualise les relevés, puis npm run build
 ```
 
 ## Prix
 
-Les prix sont des estimations : un prix moyen par article, multiplié par l'écart de prix de chaque enseigne. Dix fruits et légumes viennent de l'observatoire de Familles Rurales (juin 2026). Les autres prix moyens sont estimés. La source de chaque écart est notée dans `data.js`. Les prix saisis par l'utilisateur remplacent les estimations.
+Les prix sont des estimations : un prix de référence par article, multiplié par l'écart de prix de chaque enseigne. Dix fruits et légumes viennent de l'observatoire de Familles Rurales (juin 2026). La plupart des autres sont des médianes de prix relevés en magasin en 2026, calculées par `releves.py` à partir d'[Open Prices](https://prices.openfoodfacts.org) (Open Food Facts, licence ODbL) et rangées dans `releves.json`. Le reste est estimé. La source de chaque écart est notée dans `data.js`. Les prix saisis par l'utilisateur remplacent les estimations.
 
 ## Sauvegarde des données
 
