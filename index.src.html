@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Sept soirs</title>
-<meta name="claude:search" content="Application de planification de dîners et de budget courses, en français. On y prépare sept dîners selon son budget, son niveau de cuisine, son régime, ses allergènes et son placard, puis on obtient une liste de courses triée par rayon et une comparaison de treize enseignes. Bandeau aubergine, assiettes dessinées et accents citron. Autres noms : planning de repas, menu de la semaine, meal planner.">
+<meta name="claude:search" content="Application de planification de dîners et de budget courses, en français. On y prépare sept dîners selon son budget, son niveau de cuisine, son régime, ses allergènes et son placard, puis on obtient une liste de courses triée par rayon et une comparaison de treize enseignes. On change de plat en glissant sa photo, on ajoute des ingrédients, et on peut photographier une liste écrite à la main. Bandeau aubergine et accents citron. Autres noms : planning de repas, menu de la semaine, meal planner.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
 <style>
@@ -29,14 +29,20 @@ claude-header{--claude-background:var(--plum);--claude-color:#fff;color:#fff}
 .bar{height:12px;background:#ffffff2e;border-radius:9px;overflow:hidden;width:100%}.bar i{display:block;height:100%;background:var(--lem);border-radius:9px}.bar.over i{background:#ff8b78}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 main{padding-block:26px 40px;display:grid;gap:28px}
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
 .day{background:var(--tint);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
-.day>.pic{border:0;padding:0;border-radius:0;display:block;width:100%;background:none;text-align:left}
-.day svg{display:block;width:100%;height:auto}.day .in{padding:12px 14px 6px;flex:1}.day small,.mute{color:var(--soft);font-size:14px}
+.day .in{padding:12px 14px 6px;flex:1}.day small,.mute{color:var(--soft);font-size:14px}
 .day .act{display:flex;gap:4px;padding:4px 8px 10px}.day .act button{border:0;background:none;padding:6px 8px;font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}
 .day .act button[aria-pressed=true]{background:var(--lem);color:#2a0d20}
-.day.done .pic svg,.day.off .pic svg{opacity:.45}
-@media(max-width:560px){.day{display:grid;grid-template-columns:118px 1fr}.day>.pic{grid-row:1/3}.day svg.pl{height:100%;object-fit:cover}.day .act{padding:0 4px 8px}}
+.day.done .pl,.day.off .pl{opacity:.45}
+.sw{position:relative;overflow:hidden;background:var(--plum)}.sw .pic{border:0;padding:0;border-radius:0;display:block;width:100%;background:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pl{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.ar{position:absolute;top:50%;translate:0 -50%;width:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:#2a0d20bb;color:#fff;font-size:24px;line-height:1}.ar.l{left:8px}.ar.r{right:8px}.ar[hidden]{display:none}
+.day button.in{border:0;border-radius:0;background:none;text-align:left;display:block;width:100%}
+.ph{margin:-18px -18px 0}.ig{display:flex;align-items:center;gap:8px;min-height:46px;border-bottom:1px solid var(--line)}.ig span{flex:1}.ig small,.it small{display:block;color:var(--soft);font-size:14px}.ig button{min-width:44px;padding:4px;border:0;background:var(--tint)}.ig.plus{background:linear-gradient(#ffd93b,#ffd93b) left/4px 60% no-repeat;padding-left:12px}
+.lk{border:0;background:none;text-decoration:underline;padding:4px}.fb{display:inline-flex;gap:8px;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--bg);cursor:pointer;text-decoration:none}.fb.go{background:var(--btn);color:var(--onbtn)}.fb input{position:absolute;opacity:0;width:1px!important;min-height:0!important;height:1px;padding:0!important}.fb:focus-within{outline:3px solid light-dark(#a8327c,#ffd93b);outline-offset:2px}
+.th{width:84px;flex:none;border-radius:8px;overflow:hidden}.bim{max-height:240px;max-width:100%;border-radius:14px;justify-self:center}
+textarea{font:inherit;color:inherit;width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px 14px}
 svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 nav div{display:grid;grid-template-columns:repeat(5,1fr);max-width:720px;margin:auto}
@@ -73,5 +79,6 @@ a{color:inherit}
 <div id="toast" role="status" hidden></div>
 <script>
 /*DATA*/
+/*PHOTOS*/
 /*APP*/
 </script></body></html>
