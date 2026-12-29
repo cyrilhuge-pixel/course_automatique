@@ -22,6 +22,6 @@ await T('nav a[href="#courses"]');await T('#buyt');await T('#buya');console.log(
 await T('nav a[href="#placard"]');await p.fill('#pq','300');await T('#pf button');await p.screenshot({path:OUT+'/6.png',fullPage:true});
 await T('nav a[href="#semaine"]');await T('#c0');await T('#c1');await T('nav a[href="#courses"]');console.log('après cuisson:',await p.innerText('#app h2'));await T('nav a[href="#semaine"]');await T('#uc0');
 await T('#nw');console.log('sem2',await p.innerText('.bud'));await T('nav a[href="#historique"]');await p.screenshot({path:OUT+'/7.png',fullPage:true});
-await T('nav a[href="#semaine"]');await T('#breg');await T('label:has(#f-diet-vegan)');await T('#dclose');await shot('8');await T('#fix');console.log('fix',await p.$('#fix')===null);
-await p.reload();await p.waitForSelector('.day');console.log('reload ok');
+await T('nav a[href="#semaine"]');await T('#breg');await T('label:has(#f-pal-lagon)');ok('palette appliquée',await p.evaluate(()=>document.documentElement.dataset.pal)==='lagon');await T('label:has(#f-diet-vegan)');await T('#dclose');await shot('8');await T('#fix');console.log('fix',await p.$('#fix')===null);
+await p.reload();await p.waitForSelector('.day');ok('palette gardée',await p.evaluate(()=>document.documentElement.dataset.pal)==='lagon');console.log('reload ok');
 await p.setViewportSize({width:1200,height:900});await p.emulateMedia({colorScheme:'dark'});await shot('9');await p.setViewportSize({width:360,height:800});console.log('w360',await w());console.log('ERR',er);await b.close();if(er.length)process.exit(1)})().catch(e=>{console.log(e);process.exit(1)})

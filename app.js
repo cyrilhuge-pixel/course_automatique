@@ -22,7 +22,8 @@ const local=(k)=>{try{localStorage.setItem(LS+k,JSON.stringify(S[k]))}catch{}};
 async function push(k){if(!col)return;if(busy[k]){busy[k]=2;return}busy[k]=1;try{await col.doc(k).set(JSON.parse(JSON.stringify(S[k])));if(mode==='err'){mode='db';draw()}}catch{if(mode!=='err'){mode='err';draw()}}const again=busy[k]===2;busy[k]=0;if(again)push(k)}
 function save(k,v){v.m=Math.max(Date.now(),(S[k]?.m||0)+1);S[k]=v;local(k);push(k)}
 const clone=o=>JSON.parse(JSON.stringify(o));
-const DEF={ad:2,kid:0,bud:60,lvl:1,diet:'omni',al:[],no:[],ban:[],fav:[],store:'leclerc',near:[],basic:BASIC.filter(b=>b!=='sel').concat('sel')};
+const PAL={citron:['Citron et citron vert','#ffe21f','#b4ea16'],orange:['Orange et citron','#ff8a1f','#ffdf2b'],lagon:['Lagon','#19d3c5','#ffe14a'],framboise:['Framboise','#e0115f','#ffe63b'],aubergine:['Aubergine','#4b1338','#ffd93b']};
+const DEF={pal:'citron',ad:2,kid:0,bud:60,lvl:1,diet:'omni',al:[],no:[],ban:[],fav:[],store:'leclerc',near:[],basic:BASIC.filter(b=>b!=='sel').concat('sel')};
 const P=()=>({...DEF,...(S.profil||{})}),setP=o=>save('profil',{...P(),...o});
 const pant=()=>S.placard?.q||{},prices=()=>S.prix?.v||{},extras=()=>S.extras?.l||[];
 const plans=()=>Object.keys(S).filter(k=>k.startsWith('s-')&&!S[k].del).sort().map(k=>({k,...S[k]}));
@@ -136,7 +137,7 @@ function vPantry(){const q=pant(),e=Object.keys(q).filter(i=>I[i]&&q[i].q>0).sor
  <fieldset><legend>Fond de placard</legend><div class="chips">${BASIC.map(b=>`<label><input type="checkbox" data-a="basic" data-i="${b}" id="b-${b}" ${P().basic.includes(b)?'checked':''}>${I[b][0]}</label>`).join('')}</div></fieldset>`}
 function vHist(){const ps=plans().reverse(),b=ps.filter(p=>p.paid);return`<div><h2>Tes semaines</h2><p class="mute">${b.length?`${eur(b.reduce((t,p)=>t+p.paid,0)/b.length)} de courses en moyenne sur ${b.length} semaine${b.length>1?'s':''}.`:'Le montant de tes courses apparaîtra ici après ton premier passage en magasin.'}</p></div><div class="hist">${ps.map(p=>`<article class="box"><h3>Semaine du ${fd(p.start,{day:'numeric',month:'long',year:'numeric'})}</h3><p>${p.paid?eur(p.paid)+' de courses':'Courses pas encore faites'}</p><ul style="margin:0;padding-left:18px">${p.d.filter(d=>!d.off).map(d=>`<li>${esc(RID[d.r]?.n)}</li>`).join('')}</ul><div class="row"><button data-a="see" data-i="${p.k}" id="see-${p.k}">Ouvrir</button><button data-a="again" data-i="${p.k}" id="ag-${p.k}">Refaire cette semaine</button><button data-a="del" data-i="${p.k}" id="del-${p.k}">Supprimer</button></div></article>`).join('')}</div>`}
 const TABS={semaine:['Dîners',vWeek],courses:['Courses',vList],magasins:['Magasins',vShops],placard:['Placard',vPantry],historique:['Semaines',vHist]};
-function draw(){if(mode==='wait')return;syncR();const f=document.activeElement?.id,has=plan();document.querySelector('nav').hidden=!has;$('breg').hidden=!has;hero();
+function draw(){if(mode==='wait')return;syncR();document.documentElement.dataset.pal=P().pal;const f=document.activeElement?.id,has=plan();document.querySelector('nav').hidden=!has;$('breg').hidden=!has;hero();
  $('tabs').innerHTML=Object.entries(TABS).map(([k,v])=>`<a href="#${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}${v[0]}</a>`).join('');
  const keep=['xn','xp','pq','pi'].map(i=>[i,$(i)?.value]);$('app').innerHTML=has?TABS[tab][1]():note()+vWelcome();for(const[i,v]of keep)if(v&&$(i))$(i).value=v;if(f&&!$('dlg').open)$(f)?.focus({preventScroll:true})}
 function dlg(t,h){$('dt').textContent=t;$('dbody').innerHTML=h;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
@@ -171,7 +172,7 @@ function create(start,ds){for(const k in past)delete past[k];const g=ds?{start,n
 
 const A={
  close(){$('dlg').close()},hush(){$('toast').hidden=true},undo(){$('toast').hidden=true;undo?.()},
- reg(){dlg('Réglages',form()+'<p class="mute">Les réglages s’enregistrent tout de suite. Ils s’appliquent aux prochains menus.</p>')},
+ reg(){dlg('Réglages',`<fieldset><legend>Couleurs</legend><div class="chips">${Object.entries(PAL).map(([k,[n,a,b]])=>`<label><input type="radio" name="pal" id="f-pal-${k}" value="${k}" ${P().pal===k?'checked':''}><span class="pal" style="background:linear-gradient(115deg,${a} 50%,${b} 50%)"></span>${n}</label>`).join('')}</div></fieldset>`+form()+'<p class="mute">Les réglages s’enregistrent tout de suite. Ils s’appliquent aux prochains menus.</p>')},
  gen(){if(create(today())){if(!S.profil)setP({});go('semaine')}},
  redo(){const k=cur;step([k],()=>create(plan().start),'Nouveau menu prêt.')},
  fix(){const k=cur;step([k],()=>{const bad=[...DI[P().diet][1],...P().al];upd(p=>{p.n=eq();const w=p.d.map((d,i)=>d.r&&!d.ok&&!d.off&&bad.some(c=>dflags(d).has(c))?i:-1).filter(i=>i>=0);if(w.length){const t=p.d.map((d,i)=>w.includes(i)?{r:null}:{...d,lock:1}),g=generate(p.start,t);if(g)w.forEach(i=>p.d[i]={r:g.d[i].r})}})},'Menu mis à jour.')},
@@ -206,7 +207,7 @@ const A={
  del(k){const c=cur;step([k],()=>{save(k,{del:1});if(cur===k)cur=plans().at(-1)?.k||null},'Semaine supprimée.');if(c===k&&undo){const u=undo;undo=()=>{u();cur=k;draw()}}},
  copy(){const l=toBuy(),t=RAYONS.map((ra,k)=>{const x=l.filter(y=>I[y.i][1]===k);return x.length?ra+'\n'+x.map(y=>`- ${I[y.i][0]} (${packs(y)})`).join('\n'):''}).concat(extras().length+freeItems().length?'Autres\n'+[...extras(),...freeItems()].map(x=>'- '+x.n+(x.q?` (${x.q})`:'')).join('\n'):'').filter(Boolean).join('\n\n');navigator.clipboard?.writeText(t).then(()=>toast('Liste copiée.'),()=>toast('La copie est bloquée ici.'))??toast('La copie est bloquée ici.')}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(Date.now()<noClick&&e.target.closest('[data-sw]'))return;if(e.target===$('dlg'))return $('dlg').close();if(b)A[b.dataset.a](b.dataset.i,b)});
-document.addEventListener('change',e=>{const t=e.target;if(t.id==='cam'||t.id==='gal'){const f=t.files[0];t.value='';if(f)boardRead(f);return}if(!t.closest('#form'))return;const p={};
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='cam'||t.id==='gal'){const f=t.files[0];t.value='';if(f)boardRead(f);return}if(t.name==='pal'){setP({pal:t.value});draw();return}if(!t.closest('#form'))return;const p={};
  if(t.id==='f-ad')p.ad=Math.min(12,Math.max(1,Math.round(num(t.value))||1));else if(t.id==='f-kid')p.kid=Math.min(12,Math.round(num(t.value))||0);else if(t.id==='f-bud')p.bud=Math.max(1,num(t.value)||60);else if(t.name==='lvl'){p.lvl=+t.value;$('lh').textContent=LH[p.lvl]}else if(t.name==='diet')p.diet=t.value;else if(t.name==='al')p.al=[...document.querySelectorAll('[name=al]:checked')].map(x=>x.value);else if(t.id==='f-store')p.store=t.value;else if(t.id==='f-no'&&t.value)p.no=[...P().no,t.value];else return;
  setP(p);if(t.type==='number')t.value=P()[t.id.slice(2)];if(t.id==='f-no'){A.reform();$('f-no').focus()}if(plan())draw()});
 document.addEventListener('input',e=>{if(e.target.id==='aq')addList(+e.target.dataset.i,e.target.value);if(e.target.id==='cq'){const q=norm(e.target.value.trim());for(const b of $('cl').querySelectorAll('.pick'))b.hidden=!b.dataset.q.includes(q),b.style.display=b.hidden?'none':''}});
