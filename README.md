@@ -8,6 +8,7 @@ Application web de planification des dîners et de budget courses : 7 dîners, u
 - `app.js` : génération des menus, calculs, écrans et sauvegarde.
 - `index.src.html` : structure et styles.
 - `index.html` : application assemblée, à ouvrir dans un navigateur. Ne pas la modifier à la main.
+- `photos/` et `photos.json` : photos des plats, avec auteur, licence et page d'origine.
 - `test.js` : parcours complet dans un navigateur.
 
 ## Commandes
@@ -18,6 +19,16 @@ npm run build
 npm test
 python3 releves.py DOSSIER_CACHE   # actualise les relevés, puis npm run build
 ```
+
+## Repas et courses
+
+- Glisser un plat vers la gauche en propose un autre, vers la droite revient au précédent. Le toucher ouvre la recette.
+- Un légume ou tout autre ingrédient peut être ajouté à un plat ; il passe dans la liste de courses.
+- La recherche de recettes sur le web, l'import d'une recette et la lecture d'une liste en photo passent par Claude : ils ne marchent que dans la version publiée comme artefact.
+
+## Photos
+
+Les photos viennent de [Wikimedia Commons](https://commons.wikimedia.org) et sont recadrées. Elles illustrent le type de plat, pas la recette exacte. Chaque photo garde sa propre licence, indiquée dans `photos.json` et sous la recette. Un plat sans photo garde un dessin.
 
 ## Prix
 
